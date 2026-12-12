@@ -1,13 +1,15 @@
 import { Suspense, useEffect } from 'react'
-import { Outlet, useLocation } from 'react-router-dom'
-import { RouteTransition } from '../transition/RouteTransition.tsx'
+import { Outlet } from 'react-router-dom'
+import { useScrollReveal } from '../../hooks/useScrollReveal.ts'
+import { useDisplayLocation } from '../transition/displayLocation.tsx'
 import { BrandHeader } from './BrandHeader.tsx'
 import { Footer } from './Footer.tsx'
 import { MainNav } from './MainNav.tsx'
 import { TopBar } from './TopBar.tsx'
 
 export function SiteLayout() {
-  const { pathname } = useLocation()
+  const { pathname } = useDisplayLocation()
+  useScrollReveal(pathname)
 
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -25,7 +27,6 @@ export function SiteLayout() {
         </Suspense>
       </main>
       <Footer />
-      <RouteTransition />
     </>
   )
 }

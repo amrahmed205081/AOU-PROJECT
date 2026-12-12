@@ -2,12 +2,13 @@ import type { Article } from '../types/content.ts'
 
 const author = 'فريق المعاينة'
 
-function entry(article: Omit<Article, 'author' | 'videoId' | 'isFeatured' | 'isPopular'> & Partial<Pick<Article, 'isFeatured' | 'isPopular'>>): Article {
+function entry(article: Omit<Article, 'author' | 'videoId' | 'isFeatured' | 'isPopular' | 'status'> & Partial<Pick<Article, 'isFeatured' | 'isPopular' | 'status'>>): Article {
   return {
     author,
     videoId: null,
     isFeatured: false,
     isPopular: false,
+    status: 'draft',
     ...article,
   }
 }

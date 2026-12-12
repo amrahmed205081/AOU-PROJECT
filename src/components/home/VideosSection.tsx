@@ -1,32 +1,31 @@
 import { Clapperboard } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import type { VideoItem } from '../../types/content.ts'
 import { SectionHeading } from '../common/SectionHeading.tsx'
-import { getCategoryById } from '../../data/categories.ts'
-import { videos } from '../../data/videos.ts'
+import { VideoCard } from '../video/VideoCard.tsx'
+import '../video/video.css'
 
-export function VideosSection() {
+interface VideosSectionProps {
+  videos: VideoItem[]
+  onOpen: (video: VideoItem) => void
+  galleryLink?: string
+}
+
+export function VideosSection({ videos, onOpen, galleryLink }: VideosSectionProps) {
+  if (videos.length === 0) return null
+
   return (
-    <section className="band" aria-labelledby="videos">
-      <SectionHeading id="videos" title="فيديوهات مختارة" icon={<Clapperboard size={18} aria-hidden="true" />} />
+    <section className="band" aria-labelledby="videos" data-reveal>
+      <SectionHeading
+        id="videos"
+        title="فيديوهات مختارة"
+        icon={<Clapperboard size={18} aria-hidden="true" />}
+        to={galleryLink}
+        linkLabel="معرض الفيديو"
+      />
       <div className="videos">
-        {videos.map((video) => {
-          const category = getCategoryById(video.categoryId)
-          return (
-            <article className="video" key={video.id}>
-              <div className="video__media">
-                <img src={video.poster} alt="" loading="lazy" decoding="async" />
-                <span className="video__note">سيُضاف رابط الفيديو لاحقاً</span>
-              </div>
-              <div className="video__body">
-                {category ? (
-                  <Link className="badge" to={`/category/${category.slug}`}>{category.name}</Link>
-                ) : null}
-                <h3>{video.title}</h3>
-                <p>{video.excerpt}</p>
-              </div>
-            </article>
-          )
-        })}
+        {videos.map((video, index) => (
+          <VideoCard key={video.id} video={video} index={index} onOpen={onOpen} />
+        ))}
       </div>
     </section>
   )

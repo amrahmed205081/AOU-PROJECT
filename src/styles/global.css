@@ -14,7 +14,7 @@
   --shadow: 0 12px 32px rgba(67, 10, 8, 0.08);
   --font-display: "Cairo", "Noto Sans Arabic", sans-serif;
   --font-body: "Tajawal", "Noto Sans Arabic", sans-serif;
-  --container: 1180px;
+  --container: 1440px;
   --radius: 12px;
 }
 
@@ -66,7 +66,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .skip:focus { top: 8px; }
 
 .container {
-  width: min(var(--container), calc(100% - 28px));
+  width: min(var(--container), calc(100% - 40px));
   margin-inline: auto;
 }
 
@@ -193,6 +193,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .brand__photo--books {
   left: 0;
+  object-position: center 28%;
   -webkit-mask-image: linear-gradient(to right, #000 36%, transparent 96%);
   mask-image: linear-gradient(to right, #000 36%, transparent 96%);
 }
@@ -437,19 +438,17 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   font-size: 14px;
   white-space: nowrap;
 }
-.news__item, .rank-item {
+.rank-item {
   display: flex;
   align-items: flex-start;
   gap: 10px;
   padding: 10px 0;
   border-bottom: 1px solid rgba(196, 154, 96, 0.28);
 }
-.news__item:last-child, .rank-item:last-child { border-bottom: 0; }
-.news__item > a,
+.rank-item:last-child { border-bottom: 0; }
 .rank-item > a { flex: none; }
-.news__item > div,
 .rank-item > h3 { flex: 1; min-width: 0; }
-.news__item img, .rank-item img {
+.rank-item img {
   width: 72px;
   height: 72px;
   object-fit: cover;
@@ -457,11 +456,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   flex: none;
 }
 .rank-item img { width: 58px; height: 58px; }
-.news__item h3, .rank-item h3 {
+.rank-item h3 {
   font-size: 0.98rem;
   font-weight: 700;
 }
-.news__item:hover h3, .rank-item:hover h3, .card:hover h3 { color: var(--burgundy); }
+.rank-item:hover h3, .card:hover h3 { color: var(--burgundy); }
 .meta {
   display: inline-flex;
   align-items: center;
@@ -537,7 +536,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .topics { margin-top: 22px; }
 .topics__grid {
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--topic-count, 7), minmax(0, 1fr));
   gap: 10px;
 }
 .topic { min-width: 0; text-align: center; }
@@ -558,33 +557,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 
 .band { margin-top: 28px; }
-.videos {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-}
-.video {
-  background: var(--paper);
-  border-radius: var(--radius);
-  overflow: hidden;
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow);
-}
-.video__media { position: relative; aspect-ratio: 16 / 10; }
-.video__media img { width: 100%; height: 100%; object-fit: cover; }
-.video__note {
-  position: absolute;
-  inset-inline-start: 8px;
-  bottom: 8px;
-  background: rgba(44, 33, 27, 0.82);
-  color: #f6ead8;
-  border-radius: 999px;
-  padding: 3px 8px;
-  font-size: 12px;
-}
-.video__body { padding: 10px 12px 12px; display: grid; gap: 4px; }
-.video h3 { font-size: 1rem; }
-.video p { color: var(--muted); font-size: 13.5px; }
 
 .topic-rows {
   display: grid;
@@ -795,14 +767,15 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 
 @media (max-width: 1100px) {
-  .cards, .videos, .topics__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .cards, .topics__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .topics__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .nav__link { padding-inline: 8px; font-size: 14px; }
 }
 
 @media (max-width: 980px) {
+  .container { width: min(var(--container), calc(100% - 28px)); }
   .home-grid, .layout, .feature, .topic-rows, .footer__grid { grid-template-columns: 1fr; }
-  .cards, .listing, .videos, .related .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cards, .listing, .related .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .topics__grid {
     display: flex;
     overflow-x: auto;
@@ -829,7 +802,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .cards,
   .home-main .cards,
   .listing,
-  .videos,
   .related .cards { grid-template-columns: 1fr; }
   .hero { min-height: 390px; }
   .hero__content { padding: 36px 16px 34px; }

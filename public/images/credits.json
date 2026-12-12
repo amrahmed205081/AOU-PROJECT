@@ -1,0 +1,187 @@
+{
+  "note": "Attribution for images added in the December 2026 replacement. Pre-existing files such as nizami.webp and kufic.webp are unchanged and are not listed here.",
+  "images": [
+    {
+      "file": "balance-scales.webp",
+      "usedFor": ["vid-proverbs-96ac372387"],
+      "source": "https://commons.wikimedia.org/wiki/File:Brass_scales_with_flat_trays_balanced.png",
+      "author": "Toby Hudson",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    {
+      "file": "ijazah.webp",
+      "usedFor": ["vid-proverbs-462c60e2e1"],
+      "source": "https://commons.wikimedia.org/wiki/File:Ijazah_(Arabic_calligraphy_diplom).jpg",
+      "author": "Ali Ra'if Efendi, 1791. Held by the Library of Congress.",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/File:Ijazah_(Arabic_calligraphy_diplom).jpg"
+    },
+    {
+      "file": "muizz-street.webp",
+      "usedFor": ["vid-proverbs-76eb4bedd1"],
+      "source": "https://commons.wikimedia.org/wiki/File:Egypt,_Cairo,_Muizz_Market_Street,_Islamic_Cairo.jpg",
+      "author": "Vyacheslav Argenberg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "file": "hakawati.webp",
+      "usedFor": ["vid-proverbs-c734bdbba3", "category:proverbs"],
+      "source": "https://commons.wikimedia.org/wiki/File:Hakawati_(_the_storyteller_)_in_the_famous_square_of_Marrakesh.jpg",
+      "author": "Kacem daddi",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "file": "arabic-keyboard.webp",
+      "usedFor": ["vid-phenomena-0793a80f81", "category:phenomena"],
+      "source": "https://www.flickr.com/photos/21051491@N02/4102608613",
+      "author": "qubodup",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+    },
+    {
+      "file": "manuscript-page.webp",
+      "usedFor": ["vid-phenomena-765a35cb32"],
+      "source": "https://www.flickr.com/photos/39699193@N03/3840428477",
+      "author": "Walters Art Museum",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "file": "khan-lanterns.webp",
+      "usedFor": ["vid-qul-95597f9c09"],
+      "source": "https://commons.wikimedia.org/wiki/File:%D8%A7%D8%AD%D8%AF_%D8%B4%D9%88%D8%A7%D8%B1%D8%B9_%D8%AE%D8%A7%D9%86_%D8%A7%D9%84%D8%AE%D9%84%D9%8A%D9%84%D9%8A.jpg",
+      "author": "MoonDreem",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "file": "studio-mic.webp",
+      "usedFor": ["vid-qul-c7750d4620"],
+      "source": "https://www.flickr.com/photos/31590610@N03/5408706936",
+      "author": "Juan_Alvaro",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+    },
+    {
+      "file": "cairo-gathering.webp",
+      "usedFor": ["vid-qul-39c7b613d8"],
+      "source": "https://commons.wikimedia.org/wiki/File:1004-CoffeeSceneCairo18th.jpg",
+      "author": "G. W. Seitz",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/File:1004-CoffeeSceneCairo18th.jpg",
+      "note": "Eighteenth-century illustration of a Cairo gathering. Not a photograph of the filmed street poll."
+    },
+    {
+      "file": "quran-naskh.webp",
+      "usedFor": ["vid-qul-1b4ee32ad2"],
+      "source": "https://commons.wikimedia.org/wiki/File:Quran_page_-_Al-Baqara_Sura_-_Egyptian_National_Library.jpg",
+      "author": "Muhammad Abi Bakr. Page held by the Egyptian National Library.",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/File:Quran_page_-_Al-Baqara_Sura_-_Egyptian_National_Library.jpg"
+    },
+    {
+      "file": "lisan-books.webp",
+      "usedFor": ["vid-qul-22383662e1"],
+      "source": "https://commons.wikimedia.org/wiki/File:Livre_Lisan_Al-Arab_et_Al-Qamoos_al-Mouhit,_Tlemcen.jpg",
+      "author": "Riad Salih",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "file": "historical-bazaar.webp",
+      "usedFor": ["vid-lisan-23b0820390"],
+      "source": "https://www.metmuseum.org/art/collection/search/441356",
+      "author": "Adrien Dauzats, 1839. The Metropolitan Museum of Art, public-domain open access.",
+      "license": "Public domain",
+      "licenseUrl": "https://www.metmuseum.org/art/collection/search/441356",
+      "note": "Painting titled A Cairo Bazaar. Not a photograph of a pre-Islamic market."
+    },
+    {
+      "file": "arab-school.webp",
+      "usedFor": ["vid-lisan-39f8837a89"],
+      "source": "https://www.metmuseum.org/art/collection/search/355542",
+      "author": "John Frederick Lewis, 1841–51. The Metropolitan Museum of Art, public-domain open access.",
+      "license": "Public domain",
+      "licenseUrl": "https://www.metmuseum.org/art/collection/search/355542",
+      "note": "Painting of a teacher and pupils. Not a portrait of a real family."
+    },
+    {
+      "file": "reed-pens.webp",
+      "usedFor": ["vid-lisan-e2779fbd7b", "category:qul"],
+      "source": "https://commons.wikimedia.org/wiki/File:Traditional_Handmade_Wooden_Calligraphy_Pens.jpg",
+      "author": "Faizal Somadi",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "file": "book-binding.webp",
+      "usedFor": ["vid-lisan-6263d3b853"],
+      "source": "https://www.flickr.com/photos/39699193@N03/7113025967",
+      "author": "Walters Art Museum",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "file": "folio-opening.webp",
+      "usedFor": ["vid-misc-4b5f89ace6"],
+      "source": "https://www.flickr.com/photos/39699193@N03/3840429977",
+      "author": "Walters Art Museum",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "file": "bedouin.webp",
+      "usedFor": ["vid-dialects-78a8d78502", "category:dialects"],
+      "source": "https://www.flickr.com/photos/44353614@N02/8511119065",
+      "author": "Человек с Урала",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+    },
+    {
+      "file": "nubian-house.webp",
+      "usedFor": ["vid-dialects-1ce0e3e816"],
+      "source": "https://commons.wikimedia.org/wiki/File:Nubian_House,_Nagaa_Suhayl_Gharb,_AG,_EGY_(48026552943).jpg",
+      "author": "Warren LeMay",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "file": "misr-library.webp",
+      "usedFor": ["vid-lisan-fdf125a7c3"],
+      "source": "https://commons.wikimedia.org/wiki/File:%D9%85%D9%83%D8%AA%D8%A8%D8%A9_%D9%85%D8%B5%D8%B1_%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D9%87.jpg",
+      "author": "Raafat",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "note": "Commons categories: Libraries in Egypt; Buildings in Giza. Exterior, not a verified interior of the Zamalek main branch, and not the Matrouh branch."
+    },
+    {
+      "file": "wasila.webp",
+      "usedFor": ["vid-misc-15f6a8a175"],
+      "source": "https://commons.wikimedia.org/wiki/File:%D8%A8%D9%8A%D8%AA_%D8%A7%D9%84%D8%B3%D8%AA_%D9%88%D8%B3%D9%8A%D9%84%D8%A9_%D9%8A%D8%B9%D8%AF_%D9%85%D9%86_%D8%A7%D9%84%D8%A3%D8%AB%D8%A7%D8%B1_%D8%A7%D9%84%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D9%8A%D8%A9%D8%8C%D9%8A%D8%B1%D8%AC%D8%B9_%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE_%D8%A5%D9%86%D8%B4%D8%A7%D8%A6%D9%87_%D9%84%D9%84%D8%B9%D8%B5%D8%B1_%D8%A7%D9%84%D8%B9%D8%AB%D9%85%D8%A7%D9%86%D9%8A_%D8%B9%D8%A7%D9%85_1664%D9%85_%D8%8C_%D9%88%D8%B3%D9%83%D9%86%D8%AA%D9%87_%D8%A7%D9%84%D8%B3%D8%AA_%D9%88%D8%B3%D9%8A%D9%84%D8%A9_%D8%AE%D8%A7%D8%AA%D9%88%D9%86%D8%8C%D8%A3%D8%AB%D8%B1_%D8%B1%D9%82%D9%85_445.jpg",
+      "author": "Saraeltony",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "note": "Documented exterior of Bayt al-Sitt Wasila, Ottoman house, monument 445."
+    },
+    {
+      "file": "maqamat-figures.webp",
+      "usedFor": ["category:figures"],
+      "source": "https://commons.wikimedia.org/wiki/File:Visit_of_the_friends_to_Abu_Zayd_despite_his_alleged_ill_state._Maqamat_Al-Hariri,_Mamluk_Cairo,_1334_CE,_Austrian_National_Library_(ANL).jpg",
+      "author": "1334 illustration from the Maqamat of al-Hariri. Austrian National Library.",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/File:Visit_of_the_friends_to_Abu_Zayd_despite_his_alleged_ill_state._Maqamat_Al-Hariri,_Mamluk_Cairo,_1334_CE,_Austrian_National_Library_(ANL).jpg",
+      "note": "Illustrated characters from a literary manuscript, not portraits of real guests."
+    },
+    {
+      "file": "dar-al-kutub.webp",
+      "usedFor": ["vid-misc-78668866cf", "category:misc"],
+      "source": "https://commons.wikimedia.org/wiki/File:Egyptian_National_Library_and_Archives,_Cairo_%E2%80%93_International_Museum_Day_54.jpg",
+      "author": "Hassan Hamdy wahidy",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/File:Egyptian_National_Library_and_Archives,_Cairo_%E2%80%93_International_Museum_Day_54.jpg"
+    }
+  ]
+}

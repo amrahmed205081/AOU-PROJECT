@@ -18,7 +18,7 @@ export function ContactPage() {
           <p>للاقتراحات والملاحظات المتعلقة بالمعاينة التحريرية.</p>
         </div>
       </section>
-      <div className="layout">
+      <div className="layout" data-reveal>
         <DemoForm submitLabel="إرسال للمعاينة" />
         <aside className="prose-page">
           <h2>بيانات التواصل</h2>

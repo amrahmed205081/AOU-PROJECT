@@ -26,3 +26,25 @@ dist-ssr
 .env
 .env.*
 !.env.example
+
+# Large local media (never commit)
+prepared-videos/
+
+# Local upload credentials / smoke artifacts
+reports/.r2-s3-creds.local.json
+reports/_api-upload-smoke.mjs
+reports/_create-r2-s3-creds.mjs
+
+# Generated report outputs (local paths, hashes, upload logs)
+reports/*.json
+reports/*.md
+
+# Local pipeline scripts with machine-specific paths / account IDs
+reports/generate-video-catalog.mjs
+reports/prepare-videos.mjs
+reports/qa-dev-playback.mjs
+reports/qa-video-e2e.mjs
+reports/run-ffprobe-inspect.mjs
+reports/upload-videos-r2.mjs
+reports/upload-videos-r2.ps1
+reports/verify-catalog-urls.mjs

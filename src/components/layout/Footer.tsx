@@ -1,8 +1,12 @@
 import { Link } from 'react-router-dom'
 import { SocialIcons } from '../common/SocialIcons.tsx'
-import { categories } from '../../data/categories.ts'
-import { utilityLinks } from '../../data/navigation.ts'
+import { categoryPath } from '../../content/routes.ts'
+import { getVisibleCategories } from '../../content/selectors.ts'
+import { homeLink, siteLinks, utilityLinks } from '../../data/navigation.ts'
 import { siteSettings } from '../../data/siteSettings.ts'
+
+const categories = getVisibleCategories()
+const [videosLink, searchLink] = siteLinks
 
 export function Footer() {
   return (
@@ -15,22 +19,22 @@ export function Footer() {
         <div>
           <h2>الأقسام</h2>
           {categories.map((category) => (
-            <Link key={category.id} to={`/category/${category.slug}`}>{category.name}</Link>
+            <Link key={category.id} to={categoryPath(category)}>{category.name}</Link>
           ))}
         </div>
         <div>
           <h2>الموقع</h2>
-          <Link to="/">الرئيسية</Link>
+          <Link to={homeLink.to}>{homeLink.label}</Link>
+          <Link to={videosLink.to}>{videosLink.label}</Link>
           {utilityLinks.map((link) => (
             <Link key={link.to} to={link.to}>{link.label}</Link>
           ))}
-          <Link to="/search">بحث</Link>
+          <Link to={searchLink.to}>{searchLink.label}</Link>
           <SocialIcons />
         </div>
       </div>
       <div className="container footer__base">
         <p>© {new Date().getFullYear()} {siteSettings.name}. {siteSettings.copyright}.</p>
-        <p>{siteSettings.previewNotice}</p>
       </div>
     </footer>
   )

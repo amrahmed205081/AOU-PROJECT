@@ -1,19 +1,19 @@
 import { Search } from 'lucide-react'
 import { type FormEvent, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { ArticleCard } from '../components/common/ArticleCard.tsx'
+import { ContentListing } from '../components/content/ContentListing.tsx'
+import { searchContent } from '../content/selectors.ts'
 import { usePageMeta } from '../hooks/usePageMeta.ts'
-import { searchArticles } from '../utils/content.ts'
 
 export function SearchPage() {
   const [params, setParams] = useSearchParams()
   const initial = params.get('q') ?? ''
   const [value, setValue] = useState(initial)
-  const results = useMemo(() => searchArticles(initial), [initial])
+  const results = useMemo(() => searchContent(initial), [initial])
 
   usePageMeta({
     title: initial ? `نتائج البحث: ${initial}` : 'بحث',
-    description: 'ابحث في عناوين المقالات ومقدماتها والأقسام المتاحة في المعاينة.',
+    description: 'ابحث في عناوين المواد المنشورة ووصفها وأقسامها.',
     path: initial ? `/search?q=${encodeURIComponent(initial)}` : '/search',
   })
 
@@ -26,32 +26,30 @@ export function SearchPage() {
   return (
     <div className="container page">
       <div className="search-hero">
-        <h1>{initial ? 'نتائج البحث' : 'كل المقالات'}</h1>
+        <h1>{initial ? 'نتائج البحث' : 'كل المواد المنشورة'}</h1>
         <form className="search" role="search" onSubmit={onSubmit}>
           <label className="visually-hidden" htmlFor="page-search">عبارة البحث</label>
           <input
             id="page-search"
             value={value}
             onChange={(event) => setValue(event.target.value)}
-            placeholder="ابحث بالعنوان أو المقدمة أو اسم القسم"
+            placeholder="ابحث بالعنوان أو الوصف أو اسم القسم"
           />
           <button type="submit" aria-label="بحث">
             <Search size={18} />
           </button>
         </form>
-        <p className="results-count">
-          {initial ? `${results.length} نتيجة مطابقة` : `${results.length} مقالاً في المعاينة`}
+        <p className="results-count" aria-live="polite">
+          {initial ? `${results.length} نتيجة مطابقة` : `${results.length} مادة منشورة`}
         </p>
       </div>
-      {results.length === 0 ? (
-        <div className="empty">لا توجد مقالات مطابقة. جرّب اسم قسم مثل «اللهجات» أو كلمة من العنوان.</div>
-      ) : (
-        <div className="cards">
-          {results.map((article) => (
-            <ArticleCard key={article.id} article={article} />
-          ))}
-        </div>
-      )}
+      <div data-reveal="soft">
+        {results.length === 0 ? (
+          <div className="empty">لا توجد نتائج مطابقة. جرّب اسم قسم مثل «اللهجات» أو كلمة من العنوان.</div>
+        ) : (
+          <ContentListing items={results} idPrefix="search" />
+        )}
+      </div>
     </div>
   )
 }

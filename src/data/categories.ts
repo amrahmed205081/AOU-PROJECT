@@ -3,7 +3,7 @@ import type { Category } from '../types/content.ts'
 export const categories: Category[] = [
   {
     id: 'lisan',
-    slug: 'lisan-al-dad',
+    slug: 'لسان-الضاد',
     name: 'لسان الضاد',
     description:
       'مقالات عن العربية: تاريخها، وهويتها، ونحوها، ومكانتها الثقافية، وما الذي يجعلها لغة حضارة لا مجرد أداة تخاطب.',
@@ -11,51 +11,53 @@ export const categories: Category[] = [
   },
   {
     id: 'qul',
-    slug: 'qul-wa-la-taqul',
+    slug: 'قل-ولا-تقل',
     name: 'قل ولا تقل',
     description:
       'تصويب الأخطاء الشائعة في الكتابة والحديث، مع شرح مبسّط للوجه الصحيح حتى يستقيم اللسان من غير تكلّف.',
-    image: '/images/fountain-pen.webp',
+    image: '/images/reed-pens.webp',
   },
   {
     id: 'dialects',
-    slug: 'dialects',
+    slug: 'اللهجات',
     name: 'اللهجات',
     description:
       'رحلة في اللهجات المصرية والعربية: أصول الألفاظ، واختلاف المعاني، وما تحمله العامية من ذاكرة مكان.',
-    image: '/images/cairo-skyline.webp',
+    image: '/images/bedouin.webp',
   },
   {
     id: 'figures',
-    slug: 'figures',
+    slug: 'شخصيات',
     name: 'شخصيات',
     description:
       'أعلام اللغة والأدب: نحويون وشعراء ومعجميون تركوا أثراً ما زال يُدرّس ويُقرأ حتى اليوم.',
-    image: '/images/library-rows.webp',
+    image: '/images/maqamat-figures.webp',
+    visibleWhenEmpty: true,
+    emptyMessage: 'قريبًا… نلتقي مع شخصيات صنعت أثرًا في اللغة والثقافة العربية.',
   },
   {
     id: 'phenomena',
-    slug: 'phenomena',
+    slug: 'ظواهر-غريبة',
     name: 'ظواهر غريبة',
     description:
       'ظواهر لغوية وثقافية غير مألوفة: كلمات نادرة، ومعانٍ متقابلة، وحقائق طريفة عن طريقة عمل العربية.',
-    image: '/images/nizami.webp',
+    image: '/images/arabic-keyboard.webp',
   },
   {
     id: 'proverbs',
-    slug: 'proverbs',
-    name: 'أمثلة',
+    slug: 'حكم-وأمثال',
+    name: 'حكم وأمثال',
     description:
       'أمثال وتعبيرات وأقوال مأثورة: معانيها، ومواضع استخدامها، والحكايات التي خرجت منها.',
-    image: '/images/pyramids-sunset.webp',
+    image: '/images/hakawati.webp',
   },
   {
     id: 'misc',
-    slug: 'misc',
+    slug: 'منوعات',
     name: 'منوعات',
     description:
       'مواد ثقافية وأدبية وتعليمية تتصل بالعربية والإعلام والخط والمخطوطات، خارج الأبواب الستة الأخرى.',
-    image: '/images/mosque-aerial.webp',
+    image: '/images/dar-al-kutub.webp',
   },
 ]
 

@@ -1,26 +1,32 @@
-import { Calendar, UserRound } from 'lucide-react'
+import { UserRound } from 'lucide-react'
 import { useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { ArticleCard } from '../components/common/ArticleCard.tsx'
 import { Breadcrumb } from '../components/common/Breadcrumb.tsx'
 import { ShareBar } from '../components/common/ShareBar.tsx'
+import { ContentCard } from '../components/content/ContentCard.tsx'
+import { categoryPath, itemPath, topicPath } from '../content/routes.ts'
+import { getItemTopic, getPublishedBySlug, getReachable } from '../content/selectors.ts'
 import { getCategoryById } from '../data/categories.ts'
 import { siteSettings } from '../data/siteSettings.ts'
 import { usePageMeta } from '../hooks/usePageMeta.ts'
-import { getArticleBySlug, getRelatedArticles } from '../utils/content.ts'
-import { formatArabicDate } from '../utils/format.ts'
+import type { ArticleContent } from '../types/content.ts'
 
 export function ArticlePage() {
   const { slug = '' } = useParams()
-  const article = getArticleBySlug(slug)
+  const article = getPublishedBySlug('article', slug) as ArticleContent | undefined
   const category = article ? getCategoryById(article.categoryId) : undefined
-  const related = article ? getRelatedArticles(article) : []
+  const topic = article ? getItemTopic(article) : undefined
+  const related = article
+    ? (getReachable('article') as ArticleContent[])
+        .filter((item) => item.categoryId === article.categoryId && item.id !== article.id)
+        .slice(0, 3)
+    : []
 
   usePageMeta({
     title: article?.title ?? 'المقال',
-    description: article?.excerpt ?? siteSettings.description,
-    path: article ? `/article/${article.slug}` : '/article',
-    image: article?.featuredImage,
+    description: article?.summary ?? siteSettings.description,
+    path: article ? itemPath(article) : '/article',
+    image: article?.cover.src,
     type: 'article',
   })
 
@@ -30,13 +36,12 @@ export function ArticlePage() {
     script.type = 'application/ld+json'
     script.text = JSON.stringify({
       '@context': 'https://schema.org',
-      '@type': 'NewsArticle',
+      '@type': 'Article',
       headline: article.title,
-      datePublished: article.publishedAt,
-      description: article.excerpt,
+      description: article.summary,
       inLanguage: 'ar',
       author: { '@type': 'Organization', name: article.author },
-      image: new URL(article.featuredImage, window.location.origin).href,
+      image: new URL(article.cover.src, siteSettings.url).href,
     })
     document.head.appendChild(script)
     return () => script.remove()
@@ -46,7 +51,7 @@ export function ArticlePage() {
     return (
       <div className="container page">
         <div className="empty">
-          <h1>المقال غير موجود</h1>
+          <h1>المقال غير متاح</h1>
           <Link className="btn" to="/">العودة إلى الرئيسية</Link>
         </div>
       </div>
@@ -59,50 +64,37 @@ export function ArticlePage() {
         <Breadcrumb
           items={[
             { label: 'الرئيسية', to: '/' },
-            { label: category.name, to: `/category/${category.slug}` },
+            { label: category.name, to: categoryPath(category) },
+            ...(topic ? [{ label: topic.name, to: topicPath(category, topic) }] : []),
             { label: article.title },
           ]}
         />
-        <Link className="badge" to={`/category/${category.slug}`}>{category.name}</Link>
+        <Link className="badge" to={topic ? topicPath(category, topic) : categoryPath(category)}>
+          {topic ? topic.name : category.name}
+        </Link>
         <h1 className="article__title">{article.title}</h1>
         <div className="article__meta">
           <span className="meta"><UserRound size={15} aria-hidden="true" />{article.author}</span>
-          <time className="meta" dateTime={article.publishedAt}>
-            <Calendar size={15} aria-hidden="true" />
-            {formatArabicDate(article.publishedAt)}
-          </time>
         </div>
         <figure className="article__figure">
-          <img src={article.featuredImage} alt="" />
+          <img src={article.cover.src} alt={article.cover.alt} />
         </figure>
         <div className="prose">
-          {article.content.map((paragraph) => (
-            <p key={paragraph.slice(0, 24)}>{paragraph}</p>
+          {article.body.map((paragraph, index) => (
+            <p key={index}>{paragraph}</p>
           ))}
         </div>
-        {article.videoId ? (
-          <div className="band">
-            <h2>شاهد</h2>
-            <iframe
-              title={article.title}
-              src={`https://www.youtube-nocookie.com/embed/${article.videoId}`}
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-              style={{ width: '100%', aspectRatio: '16 / 9', border: 0, borderRadius: 12, marginTop: 10 }}
-            />
-          </div>
-        ) : null}
-        <p className="note">{siteSettings.previewNotice}</p>
         <ShareBar title={article.title} />
-        <section className="related">
-          <h2>مقالات ذات صلة</h2>
-          <div className="cards">
-            {related.map((item) => (
-              <ArticleCard key={item.id} article={item} />
-            ))}
-          </div>
-        </section>
+        {related.length > 0 ? (
+          <section className="related">
+            <h2>مقالات ذات صلة</h2>
+            <div className="cards">
+              {related.map((item) => (
+                <ContentCard key={item.id} item={item} />
+              ))}
+            </div>
+          </section>
+        ) : null}
       </article>
     </div>
   )

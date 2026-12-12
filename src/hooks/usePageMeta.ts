@@ -23,8 +23,8 @@ export function usePageMeta({ title, description, path = '/', image, type = 'web
   useEffect(() => {
     const fullTitle = title === siteSettings.name ? title : `${title} | ${siteSettings.name}`
     document.title = fullTitle
-    const url = `${window.location.origin}${path}`
-    const imageUrl = image ? new URL(image, window.location.origin).href : new URL(siteSettings.logo, window.location.origin).href
+    const url = new URL(path, siteSettings.url).href
+    const imageUrl = new URL(image ?? siteSettings.logo, siteSettings.url).href
 
     upsertMeta('name', 'description', description)
     upsertMeta('property', 'og:title', fullTitle)

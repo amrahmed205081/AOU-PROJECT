@@ -1,7 +1,10 @@
 import { ChevronDown, Home, Menu, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
-import { mainNav, utilityLinks } from '../../data/navigation.ts'
+import { getMainNav } from '../../content/selectors.ts'
+import { utilityLinks } from '../../data/navigation.ts'
+
+const mainNav = getMainNav()
 
 export function MainNav() {
   const [open, setOpen] = useState(false)
