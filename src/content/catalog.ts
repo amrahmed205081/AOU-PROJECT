@@ -26,10 +26,25 @@ export function articleToContent(article: Article): ArticleContent {
     summary: article.excerpt,
     categoryId: article.categoryId,
     topicId: article.topicId,
-    cover: { src: article.featuredImage, alt: article.title },
+    cover: article.blocks
+      ? {
+          src: article.featuredImage ?? '',
+          alt: article.featuredImageAlt ?? '',
+          ...(article.featuredThumbnail ? { thumbnail: article.featuredThumbnail } : {}),
+          fit: 'contain',
+        }
+      : { src: article.featuredImage ?? '', alt: article.title },
     featured: article.isFeatured,
     status: article.status,
-    author: article.author,
+    ...(article.blocks
+      ? {
+          imported: true,
+          blocks: article.blocks,
+          ...(article.author ? { author: article.author } : {}),
+          ...(article.attribution ? { attribution: article.attribution } : {}),
+          ...(article.publishedAt ? { publishedAt: article.publishedAt } : {}),
+        }
+      : { author: article.author }),
     body: article.content,
   }
 }

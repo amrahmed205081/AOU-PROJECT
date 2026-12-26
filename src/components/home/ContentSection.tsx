@@ -16,7 +16,7 @@ export function ContentSection({ id, title, icon, items }: ContentSectionProps) 
   return (
     <section className="band" aria-labelledby={id} data-reveal="soft">
       <SectionHeading id={id} title={title} icon={icon} />
-      <div className="cards">
+      <div className="cards cards--wide">
         {items.map((item) => (
           <ContentCard key={item.id} item={item} />
         ))}

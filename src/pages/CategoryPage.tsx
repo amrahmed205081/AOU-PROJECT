@@ -1,9 +1,11 @@
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { Breadcrumb } from '../components/common/Breadcrumb.tsx'
 import { ContentListing } from '../components/content/ContentListing.tsx'
+import { InfographicGallery } from '../components/content/InfographicGallery.tsx'
 import { typePlural } from '../components/content/labels.ts'
 import { categoryPath, topicPath } from '../content/routes.ts'
 import {
+  getCategoryGallery,
   getCategoryItems,
   getTopicItems,
   getVisibleCategories,
@@ -11,8 +13,8 @@ import {
   isReachable,
 } from '../content/selectors.ts'
 import { getCategoryBySlug } from '../data/categories.ts'
-import { siteSettings } from '../data/siteSettings.ts'
 import { usePageMeta } from '../hooks/usePageMeta.ts'
+import { categorySeoFor, notFoundSeo } from '../seo/seo.ts'
 import type { ContentType } from '../types/content.ts'
 
 const typeOrder: ContentType[] = ['video', 'article', 'infographic']
@@ -28,17 +30,21 @@ export function CategoryPage() {
   const available = Boolean(category) && (!topicSlug || Boolean(topic))
 
   const base = !available || !category ? [] : (topic ? getTopicItems(topic.id) : getCategoryItems(category.id)).filter(isReachable)
-  const types = typeOrder.filter((type) => base.some((item) => item.type === type))
+  const gallery = available && category && !topic ? getCategoryGallery(category.id) : []
+  const types = typeOrder.filter(
+    (type) => base.some((item) => item.type === type) || (type === 'infographic' && gallery.length > 0),
+  )
   const requested = params.get('type')
   const activeType = types.length > 1 ? types.find((type) => type === requested) : undefined
   const items = activeType ? base.filter((item) => item.type === activeType) : base
+  const stats = typeOrder
+    .map((type) => ({
+      type,
+      count: base.filter((item) => item.type === type).length + (type === 'infographic' ? gallery.length : 0),
+    }))
+    .filter((stat) => stat.count > 0)
 
-  usePageMeta({
-    title: topic && category ? `${topic.name} | ${category.name}` : category?.name ?? 'القسم',
-    description: topic?.description ?? category?.description ?? siteSettings.description,
-    path: category ? (topic ? topicPath(category, topic) : categoryPath(category)) : '/category',
-    image: category?.image,
-  })
+  usePageMeta(available && category ? categorySeoFor(category, base, topic) : notFoundSeo('القسم غير متاح'))
 
   if (!available || !category) {
     return (
@@ -57,13 +63,36 @@ export function CategoryPage() {
 
   return (
     <div className="container page">
-      <section className="banner">
-        <img src={category.image} alt="" />
-        <div className="banner__content">
-          <h1>{topic ? topic.name : category.name}</h1>
-          <p>{topic?.description ?? category.description}</p>
-        </div>
-      </section>
+      {category.background ? (
+        <section className="banner banner--art" data-category={category.id}>
+          <div className="banner__art">
+            <img src={category.background} alt={`صورة قسم ${category.name}`} width={1600} height={900} fetchPriority="high" decoding="async" />
+          </div>
+          <div className="banner__content">
+            <span className="banner__kicker">{topic ? category.name : 'قسم'}</span>
+            <h1>{topic ? topic.name : category.name}</h1>
+            <p>{topic?.description ?? category.description}</p>
+            {stats.length > 0 ? (
+              <ul className="banner__stats" aria-label="محتوى القسم">
+                {stats.map((stat) => (
+                  <li key={stat.type}>
+                    <strong>{stat.count}</strong>
+                    <span>{typePlural[stat.type]}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+          </div>
+        </section>
+      ) : (
+        <section className="banner">
+          <img src={category.image} alt="" />
+          <div className="banner__content">
+            <h1>{topic ? topic.name : category.name}</h1>
+            <p>{topic?.description ?? category.description}</p>
+          </div>
+        </section>
+      )}
 
       <div data-reveal="fade">
       <Breadcrumb
@@ -119,11 +148,14 @@ export function CategoryPage() {
         </div>
       ) : null}
 
-      {items.length === 0 && category.emptyMessage ? (
+      {items.length === 0 && category.emptyMessage && gallery.length === 0 ? (
         <p className="empty">{category.emptyMessage}</p>
       ) : (
-        <ContentListing items={items} idPrefix={`category-${category.id}`} />
+        <ContentListing items={items} idPrefix={`category-${category.id}`} hideCategory />
       )}
+      {!activeType || activeType === 'infographic' ? (
+        <InfographicGallery items={gallery} id={`category-${category.id}-gallery`} />
+      ) : null}
       </div>
     </div>
   )

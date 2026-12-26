@@ -4,6 +4,7 @@ import { useSearchParams } from 'react-router-dom'
 import { ContentListing } from '../components/content/ContentListing.tsx'
 import { searchContent } from '../content/selectors.ts'
 import { usePageMeta } from '../hooks/usePageMeta.ts'
+import { searchSeo } from '../seo/seo.ts'
 
 export function SearchPage() {
   const [params, setParams] = useSearchParams()
@@ -11,11 +12,7 @@ export function SearchPage() {
   const [value, setValue] = useState(initial)
   const results = useMemo(() => searchContent(initial), [initial])
 
-  usePageMeta({
-    title: initial ? `نتائج البحث: ${initial}` : 'بحث',
-    description: 'ابحث في عناوين المواد المنشورة ووصفها وأقسامها.',
-    path: initial ? `/search?q=${encodeURIComponent(initial)}` : '/search',
-  })
+  usePageMeta(searchSeo(initial))
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()

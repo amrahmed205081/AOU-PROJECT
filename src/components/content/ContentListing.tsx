@@ -17,7 +17,13 @@ const icons: Record<ContentType, ReactNode> = {
 
 const order: ContentType[] = ['video', 'article', 'infographic']
 
-export function ContentListing({ items, idPrefix }: { items: ContentItem[]; idPrefix: string }) {
+interface ContentListingProps {
+  items: ContentItem[]
+  idPrefix: string
+  hideCategory?: boolean
+}
+
+export function ContentListing({ items, idPrefix, hideCategory }: ContentListingProps) {
   const [active, setActive] = useState<VideoItem | null>(null)
   const close = useCallback(() => setActive(null), [])
 
@@ -42,7 +48,11 @@ export function ContentListing({ items, idPrefix }: { items: ContentItem[]; idPr
             ) : (
               <div className="cards">
                 {list.map((item) => (
-                  <ContentCard key={item.id} item={item as ArticleContent | InfographicContent} />
+                  <ContentCard
+                    key={item.id}
+                    item={item as ArticleContent | InfographicContent}
+                    hideCategory={hideCategory}
+                  />
                 ))}
               </div>
             )}

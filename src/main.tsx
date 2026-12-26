@@ -8,8 +8,10 @@ import '@fontsource/tajawal/500.css'
 import '@fontsource/tajawal/700.css'
 import '@fontsource/noto-sans-arabic/400.css'
 import App from './App.tsx'
+import { preloadInitialPage } from './components/transition/PageTurnRouter.tsx'
 import './styles/global.css'
 import './styles/motion.css'
+import './styles/editorial.css'
 
 if (import.meta.env.DEV) {
   void Promise.all([import('./content/validate.ts'), import('./content/selectors.ts')]).then(
@@ -21,8 +23,26 @@ if (import.meta.env.DEV) {
   )
 }
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+const root = document.getElementById('root')!
+let mounted = false
+function mount() {
+  if (mounted) return
+  mounted = true
+  createRoot(root).render(
+    <StrictMode>
+      <App />
+    </StrictMode>,
+  )
+}
+
+if (root.querySelector('[data-prerendered]')) {
+  const timer = window.setTimeout(mount, 4000)
+  void preloadInitialPage(window.location.pathname)
+    .catch(() => undefined)
+    .finally(() => {
+      window.clearTimeout(timer)
+      mount()
+    })
+} else {
+  mount()
+}

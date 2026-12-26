@@ -117,7 +117,13 @@ export function validateContent(source: ContentSource, links: CheckedLink[] = []
     ...shown.flatMap((category) =>
       visibleTopics(source, category.id).map((topic) => ({ label: `topic ${topic.id}`, path: topicPath(category, topic) })),
     ),
-    ...source.items.filter((item) => isPublic(item, source)).map((item) => ({ label: item.id, path: itemPath(item) })),
+    ...source.items.filter((item) => isPublic(item, source)).map((item) => {
+      if (item.type === 'infographic' && item.categoryGallery) {
+        const category = source.categories.find((entry) => entry.id === item.categoryId)
+        return { label: item.id, path: category ? categoryPath(category) : itemPath(item) }
+      }
+      return { label: item.id, path: itemPath(item) }
+    }),
   ]
   const pending = new Map<string, number>()
   for (const link of generated) {

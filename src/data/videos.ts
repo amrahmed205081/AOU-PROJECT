@@ -292,7 +292,7 @@ export const videos: VideoItem[] = [
     duration: '01:45',
     source: mediaUrl('شخصيات/سيبوية.mp4'),
     featured: false,
-    status: 'draft',
+    status: 'published',
   },
   {
     id: 'vid-figures-0a4a1331a3',
@@ -306,7 +306,7 @@ export const videos: VideoItem[] = [
     duration: '02:48',
     source: mediaUrl('شخصيات/سيد جحاب.mp4'),
     featured: false,
-    status: 'draft',
+    status: 'published',
   },
   {
     id: 'vid-figures-07e6cd9e95',
@@ -320,7 +320,7 @@ export const videos: VideoItem[] = [
     duration: '01:31',
     source: mediaUrl('شخصيات/عمرو ابن كلثوم.mp4'),
     featured: false,
-    status: 'draft',
+    status: 'published',
   },
   {
     id: 'vid-misc-4b5f89ace6',

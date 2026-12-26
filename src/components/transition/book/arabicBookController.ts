@@ -1,4 +1,3 @@
-import { createBook } from '../../../lib/page-turn-book/engine.js'
 import {
   ARABIC_BOOK_GPU,
   ARABIC_BOOK_PAGE_COLOR,
@@ -549,6 +548,9 @@ export async function waitForBookFramebuffer(timeoutMs = 1200): Promise<boolean>
 }
 
 export async function ensureArabicBook(mobile: boolean): Promise<BookEngine | null> {
+  // Loaded on demand so three.js stays out of the entry bundle; awaited first so
+  // concurrent callers still run the synchronous create path one at a time.
+  const { createBook } = await import('../../../lib/page-turn-book/engine.js')
   if (webglBlocked) {
     pageTurnDiag('ensure-skip', { reason: 'hard-blocked', blockReason: webglBlockReason })
     return null

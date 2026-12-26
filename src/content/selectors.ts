@@ -4,7 +4,7 @@ import { infographics } from '../data/infographics.ts'
 import { homeLink, siteLinks, utilityLinks } from '../data/navigation.ts'
 import { topics } from '../data/topics.ts'
 import { getVideoById, videos } from '../data/videos.ts'
-import type { ContentItem, ContentType, NavItem } from '../types/content.ts'
+import type { ContentItem, ContentType, InfographicContent, NavItem } from '../types/content.ts'
 import { normalizeArabic } from '../utils/format.ts'
 import { buildCatalog } from './catalog.ts'
 import { categoryPath, itemPath } from './routes.ts'
@@ -33,6 +33,20 @@ export function getCategoryItems(categoryId: string, type?: ContentType) {
   return getPublished(type).filter((item) => item.categoryId === categoryId)
 }
 
+export function getCategoryGallery(categoryId: string): InfographicContent[] {
+  const used = new Set<string>()
+  for (const item of getPublished('article')) {
+    if (item.type !== 'article') continue
+    if (item.cover.src) used.add(item.cover.src)
+    for (const block of item.blocks ?? []) {
+      if (block.type === 'image') used.add(block.image.src)
+    }
+  }
+  return (getCategoryItems(categoryId, 'infographic') as InfographicContent[]).filter(
+    (item) => item.categoryGallery && !used.has(item.image.src),
+  )
+}
+
 export function getTopicItems(topicId: string, type?: ContentType) {
   return getPublished(type).filter((item) => item.topicId === topicId)
 }
@@ -58,6 +72,41 @@ export function isReachable(item: ContentItem) {
 
 export function getReachable(type?: ContentType) {
   return getPublished(type).filter(isReachable)
+}
+
+export interface CarouselPick {
+  type: ContentType
+  id: string
+}
+
+/**
+ * Curated mixed slides for the home carousel. Infographics open in the image
+ * viewer, so they only need to be published. A missing pick is replaced by an
+ * unused item of the same type whose category differs from both neighbours.
+ */
+export function getCarouselSlides(picks: CarouselPick[], exclude: ReadonlySet<string> = new Set()) {
+  const pool = getPublished().filter(
+    (item) => item.cover.src && !exclude.has(item.id) && (item.type === 'infographic' || isReachable(item)),
+  )
+  const byId = new Map(pool.map((item) => [item.id, item]))
+  const slides: ContentItem[] = []
+  picks.forEach((pick, index) => {
+    const picked = byId.get(pick.id)
+    if (picked?.type === pick.type && !slides.includes(picked)) {
+      slides.push(picked)
+      return
+    }
+    const neighbours = [slides.at(-1)?.categoryId, byId.get(picks[index + 1]?.id ?? '')?.categoryId]
+    const replacement = pool.find(
+      (item) =>
+        item.type === pick.type &&
+        !slides.includes(item) &&
+        !picks.some((entry) => entry.id === item.id) &&
+        !neighbours.includes(item.categoryId),
+    )
+    if (replacement) slides.push(replacement)
+  })
+  return slides
 }
 
 /** The visible topic for an item, if it has one. */

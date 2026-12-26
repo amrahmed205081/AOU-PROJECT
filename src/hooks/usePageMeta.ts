@@ -1,48 +1,43 @@
 import { useEffect } from 'react'
-import { siteSettings } from '../data/siteSettings.ts'
+import { headTags, jsonLdText, type PageSeo } from '../seo/seo.ts'
 
-interface PageMeta {
-  title: string
-  description: string
-  path?: string
-  image?: string
-  type?: 'website' | 'article'
+function upsert(selector: string, create: () => HTMLElement) {
+  return document.head.querySelector<HTMLElement>(selector) ?? document.head.appendChild(create())
 }
 
-function upsertMeta(attribute: 'name' | 'property', key: string, content: string) {
-  let element = document.head.querySelector<HTMLMetaElement>(`meta[${attribute}="${key}"]`)
-  if (!element) {
-    element = document.createElement('meta')
-    element.setAttribute(attribute, key)
-    document.head.appendChild(element)
-  }
-  element.setAttribute('content', content)
-}
-
-export function usePageMeta({ title, description, path = '/', image, type = 'website' }: PageMeta) {
+/** Applies a page's SEO head; the build writes the same tags into each route's static HTML. */
+export function usePageMeta(seo: PageSeo) {
+  const key = JSON.stringify(seo)
   useEffect(() => {
-    const fullTitle = title === siteSettings.name ? title : `${title} | ${siteSettings.name}`
-    document.title = fullTitle
-    const url = new URL(path, siteSettings.url).href
-    const imageUrl = new URL(image ?? siteSettings.logo, siteSettings.url).href
+    const page = JSON.parse(key) as PageSeo
+    document.title = page.title
+    const tags = headTags(page)
 
-    upsertMeta('name', 'description', description)
-    upsertMeta('property', 'og:title', fullTitle)
-    upsertMeta('property', 'og:description', description)
-    upsertMeta('property', 'og:locale', 'ar_EG')
-    upsertMeta('property', 'og:type', type)
-    upsertMeta('property', 'og:url', url)
-    upsertMeta('property', 'og:image', imageUrl)
-    upsertMeta('name', 'twitter:card', 'summary_large_image')
-    upsertMeta('name', 'twitter:title', fullTitle)
-    upsertMeta('name', 'twitter:description', description)
-
-    let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]')
-    if (!canonical) {
-      canonical = document.createElement('link')
-      canonical.rel = 'canonical'
-      document.head.appendChild(canonical)
+    for (const tag of tags) {
+      if (tag.kind === 'link') {
+        const link = upsert(`link[rel="${tag.key}"]`, () => Object.assign(document.createElement('link'), { rel: tag.key }))
+        link.setAttribute('href', tag.value)
+      } else {
+        const meta = upsert(`meta[${tag.attribute}="${tag.key}"]`, () => {
+          const element = document.createElement('meta')
+          element.setAttribute(tag.attribute, tag.key)
+          return element
+        })
+        meta.setAttribute('content', tag.value)
+      }
     }
-    canonical.href = url
-  }, [title, description, path, image, type])
+    if (!page.path) {
+      document.head.querySelector('link[rel="canonical"]')?.remove()
+      document.head.querySelector('meta[property="og:url"]')?.remove()
+    }
+
+    document.head.querySelectorAll('script[data-seo-jsonld]').forEach((script) => script.remove())
+    if (page.jsonLd) {
+      const script = document.createElement('script')
+      script.type = 'application/ld+json'
+      script.dataset.seoJsonld = ''
+      script.text = jsonLdText(page.jsonLd)
+      document.head.appendChild(script)
+    }
+  }, [key])
 }

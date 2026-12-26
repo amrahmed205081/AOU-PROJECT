@@ -7,11 +7,35 @@ export interface Category {
   name: string
   description: string
   image: string
+  /** 16:9 category artwork for banners and section tiles; `-sm` sibling is the 720px variant. */
+  background?: string
   /** Stay in navigation when the category has no published content yet. */
   visibleWhenEmpty?: boolean
   /** Shown on the category page while it has no published content. */
   emptyMessage?: string
 }
+
+export interface ArticleImage {
+  src: string
+  thumbnail?: string
+  alt: string
+  width: number
+  height: number
+  kind: 'infographic' | 'illustrative'
+}
+
+export interface ArticleText {
+  source: number
+  text: string
+  wordMarker?: string
+}
+
+export type ArticleBlock =
+  | ({ type: 'paragraph' | 'quote' } & ArticleText)
+  | ({ type: 'heading'; level: 2 | 3 } & ArticleText)
+  | { type: 'list'; ordered: boolean; items: ArticleText[] }
+  | { type: 'poetry'; lines: ArticleText[] }
+  | { type: 'image'; image: ArticleImage }
 
 export interface Article {
   id: string
@@ -20,14 +44,19 @@ export interface Article {
   excerpt: string
   content: string[]
   categoryId: string
-  author: string
-  publishedAt: string
-  featuredImage: string
+  author?: string
+  attribution?: string
+  publishedAt?: string
+  featuredImage?: string
+  featuredImageAlt?: string
+  featuredThumbnail?: string
   videoId: string | null
   isFeatured: boolean
   isPopular: boolean
   status: ContentStatus
   topicId?: string
+  blocks?: ArticleBlock[]
+  sourceDocument?: string
 }
 
 export interface VideoItem {
@@ -67,6 +96,8 @@ export interface ContentCover {
   alt: string
   /** CSS object-position for the card crop. */
   focus?: string
+  thumbnail?: string
+  fit?: 'contain'
 }
 
 interface ContentBase {
@@ -89,8 +120,12 @@ export interface VideoContent extends ContentBase {
 
 export interface ArticleContent extends ContentBase {
   type: 'article'
-  author: string
+  author?: string
+  attribution?: string
+  publishedAt?: string
   body: string[]
+  blocks?: ArticleBlock[]
+  imported?: boolean
 }
 
 export interface InfographicContent extends ContentBase {
@@ -98,6 +133,8 @@ export interface InfographicContent extends ContentBase {
   image: { src: string; width: number; height: number }
   /** Full text equivalent of the graphic, for screen readers and search. */
   textAlternative: string
+  categoryGallery?: boolean
+  sourceFilename?: string
 }
 
 export type ContentItem = VideoContent | ArticleContent | InfographicContent

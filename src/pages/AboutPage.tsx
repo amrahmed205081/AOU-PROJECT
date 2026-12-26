@@ -1,12 +1,9 @@
 import { siteSettings } from '../data/siteSettings.ts'
 import { usePageMeta } from '../hooks/usePageMeta.ts'
+import { staticSeo } from '../seo/seo.ts'
 
 export function AboutPage() {
-  usePageMeta({
-    title: 'من نحن',
-    description: siteSettings.description,
-    path: '/about',
-  })
+  usePageMeta(staticSeo('about'))
 
   return (
     <div className="container page">

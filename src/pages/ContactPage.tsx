@@ -1,13 +1,10 @@
 import { DemoForm } from '../components/common/DemoForm.tsx'
 import { siteSettings } from '../data/siteSettings.ts'
 import { usePageMeta } from '../hooks/usePageMeta.ts'
+import { staticSeo } from '../seo/seo.ts'
 
 export function ContactPage() {
-  usePageMeta({
-    title: 'اتصل بنا',
-    description: 'باب التواصل مع مشروع اللغة هوية وانتماء.',
-    path: '/contact',
-  })
+  usePageMeta(staticSeo('contact'))
 
   return (
     <div className="container page">

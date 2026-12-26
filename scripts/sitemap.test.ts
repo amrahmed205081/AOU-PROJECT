@@ -40,7 +40,7 @@ test('the real sitemap and robots.txt pass every check', () => {
   const report = checkSitemap(readFileSync(new URL('../public/sitemap.xml', import.meta.url)), contentSource)
   assert.deepEqual(report.issues, [])
   assert.deepEqual(report.locs, report.expected.map(sitemapLoc))
-  assert.equal(report.locs.length, 16)
+  assert.equal(report.locs.length, 58)
   assert.deepEqual(checkRobots(readFileSync(new URL('../public/robots.txt', import.meta.url), 'utf8')), [])
 })
 
@@ -51,8 +51,12 @@ test('the real sitemap lists no drafts, hidden sections, search, or pending rout
   assert.ok(!paths.some((path) => path.includes('/category/أمثلة')))
   assert.ok(!paths.some((path) => /\/category\/[a-z]/.test(path)))
   assert.ok(!paths.includes('/search'))
-  assert.ok(!paths.some((path) => path.startsWith('/video/') || path.startsWith('/article/')))
-  for (const article of articles) {
+  assert.ok(!paths.some((path) => path.startsWith('/video/') || path.startsWith('/infographic/')))
+  assert.deepEqual(
+    paths.filter((path) => path.startsWith('/article/')),
+    articles.filter((article) => article.status === 'published').map((article) => `/article/${article.slug}`),
+  )
+  for (const article of articles.filter((entry) => entry.status !== 'published')) {
     assert.ok(codesFor(urlset(entries([...paths, `/article/${article.slug}`])), contentSource).includes('draft-url'))
   }
   assert.ok(codesFor(urlset(entries([...paths, '/category/شخصيات'])), contentSource).includes('duplicate-url'))

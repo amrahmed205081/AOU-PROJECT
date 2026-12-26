@@ -9,6 +9,7 @@ import '../components/video/video.css'
 import { getCategoryById } from '../data/categories.ts'
 import { getVideosByCategory, publishedVideos } from '../data/videos.ts'
 import { usePageMeta } from '../hooks/usePageMeta.ts'
+import { staticSeo } from '../seo/seo.ts'
 import type { VideoItem } from '../types/content.ts'
 
 export function VideosPage() {
@@ -19,11 +20,7 @@ export function VideosPage() {
   const list = useMemo(() => getVideosByCategory(filter), [filter])
   const filterLabel = filter === 'all' ? 'كل الأقسام' : getCategoryById(filter)?.name ?? 'القسم'
 
-  usePageMeta({
-    title: 'معرض الفيديو',
-    description: 'معرض فيديوهات البوابة الثقافية «اللغة هوية وانتماء»: مختارات تحريرية من أبواب العربية.',
-    path: '/videos',
-  })
+  usePageMeta(staticSeo('videos'))
 
   return (
     <div className="container page">

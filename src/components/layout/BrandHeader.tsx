@@ -4,10 +4,15 @@ import { siteSettings } from '../../data/siteSettings.ts'
 export function BrandHeader() {
   return (
     <header className="brand">
-      <img className="brand__photo brand__photo--books" src="/images/calligraphy-wall.webp" alt="" />
-      <img className="brand__photo brand__photo--city" src="/images/cairo-skyline.webp" alt="" />
-      <Link to="/" aria-label={siteSettings.name}>
-        <img className="brand__logo" src={siteSettings.logo} alt={siteSettings.logoAlt} />
+      <Link className="brand__home" to="/" aria-label={`${siteSettings.brandName} – ${siteSettings.slogan}`}>
+        <img
+          className="brand__banner"
+          src="/images/brand/banner-panorama.jpg"
+          alt={siteSettings.logoAlt}
+          width={1280}
+          height={260}
+          fetchPriority="high"
+        />
       </Link>
     </header>
   )

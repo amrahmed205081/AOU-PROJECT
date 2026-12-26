@@ -1,4 +1,4 @@
-import { lazy, useCallback, useLayoutEffect, useRef, useState } from 'react'
+import { lazy, useCallback, useLayoutEffect, useRef, useState, type ComponentType } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
 import { SiteLayout } from '../layout/SiteLayout.tsx'
 import {
@@ -13,17 +13,63 @@ import { DisplayLocationProvider } from './displayLocation.tsx'
 import { PageTurnLayer, type PageTurnDirection, type PageTurnState } from './PageTurnLayer.tsx'
 import './page-turn.css'
 
-const HomePage = lazy(() => import('../../pages/HomePage.tsx').then((module) => ({ default: module.HomePage })))
-const CategoryPage = lazy(() => import('../../pages/CategoryPage.tsx').then((module) => ({ default: module.CategoryPage })))
-const ArticlePage = lazy(() => import('../../pages/ArticlePage.tsx').then((module) => ({ default: module.ArticlePage })))
-const AboutPage = lazy(() => import('../../pages/AboutPage.tsx').then((module) => ({ default: module.AboutPage })))
-const ContactPage = lazy(() => import('../../pages/ContactPage.tsx').then((module) => ({ default: module.ContactPage })))
-const ContributePage = lazy(() =>
+/** A code-split page that renders directly when it was loaded before the first mount. */
+function lazyPage(loader: () => Promise<{ default: ComponentType }>) {
+  let loaded: ComponentType | undefined
+  let pending: Promise<{ default: ComponentType }> | undefined
+  const load = () => {
+    pending ??= loader().then(
+      (module) => {
+        loaded = module.default
+        return module
+      },
+      (error: unknown) => {
+        pending = undefined
+        throw error
+      },
+    )
+    return pending
+  }
+  const Lazy = lazy(load)
+  function Page() {
+    const [Component] = useState<ComponentType>(() => loaded ?? Lazy)
+    return <Component />
+  }
+  return Object.assign(Page, { load })
+}
+
+const HomePage = lazyPage(() => import('../../pages/HomePage.tsx').then((module) => ({ default: module.HomePage })))
+const CategoryPage = lazyPage(() => import('../../pages/CategoryPage.tsx').then((module) => ({ default: module.CategoryPage })))
+const ArticlePage = lazyPage(() => import('../../pages/ArticlePage.tsx').then((module) => ({ default: module.ArticlePage })))
+const AboutPage = lazyPage(() => import('../../pages/AboutPage.tsx').then((module) => ({ default: module.AboutPage })))
+const ContactPage = lazyPage(() => import('../../pages/ContactPage.tsx').then((module) => ({ default: module.ContactPage })))
+const ContributePage = lazyPage(() =>
   import('../../pages/ContributePage.tsx').then((module) => ({ default: module.ContributePage })),
 )
-const SearchPage = lazy(() => import('../../pages/SearchPage.tsx').then((module) => ({ default: module.SearchPage })))
-const VideosPage = lazy(() => import('../../pages/VideosPage.tsx').then((module) => ({ default: module.VideosPage })))
-const NotFoundPage = lazy(() => import('../../pages/NotFoundPage.tsx').then((module) => ({ default: module.NotFoundPage })))
+const SearchPage = lazyPage(() => import('../../pages/SearchPage.tsx').then((module) => ({ default: module.SearchPage })))
+const VideosPage = lazyPage(() => import('../../pages/VideosPage.tsx').then((module) => ({ default: module.VideosPage })))
+const NotFoundPage = lazyPage(() => import('../../pages/NotFoundPage.tsx').then((module) => ({ default: module.NotFoundPage })))
+
+/** Keep the prerendered page visible until the interactive version of that page is ready. */
+export function preloadInitialPage(pathname: string) {
+  const path = pathname.replace(/\/+$/, '') || '/'
+  const parts = path.split('/').filter(Boolean)
+  let page = NotFoundPage
+  if (path === '/') page = HomePage
+  else if (parts[0] === 'category' && (parts.length === 2 || parts.length === 3)) page = CategoryPage
+  else if (parts[0] === 'article' && parts.length === 2) page = ArticlePage
+  else {
+    const fixed: Record<string, ReturnType<typeof lazyPage>> = {
+      '/videos': VideosPage,
+      '/about': AboutPage,
+      '/contact': ContactPage,
+      '/contribute': ContributePage,
+      '/search': SearchPage,
+    }
+    page = fixed[path] ?? NotFoundPage
+  }
+  return page.load()
+}
 
 function isMobileDevice() {
   const ua = navigator.userAgent

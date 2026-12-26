@@ -21,7 +21,12 @@ export function FeaturedCategories({ categories }: { categories: Category[] }) {
         {categories.map((category) => (
           <Link className="topic" key={category.id} to={categoryPath(category)}>
             <div className="topic__media">
-              <img src={category.image} alt="" loading="lazy" decoding="async" />
+              <img
+                src={category.background ? category.background.replace(/\.webp$/, '-sm.webp') : category.image}
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
             </div>
             <span>{category.name}</span>
           </Link>

@@ -21,14 +21,28 @@ export function missingFields(item: ContentItem): string[] {
   if (blank(item.id)) missing.push('id')
   if (blank(item.slug) || !slugPattern.test(item.slug)) missing.push('slug')
   if (blank(item.title)) missing.push('title')
-  if (blank(item.summary)) missing.push('summary')
+  const gallery = item.type === 'infographic' && item.categoryGallery === true
+  const imported = item.type === 'article' && item.imported === true
+  if (!gallery && blank(item.summary)) missing.push('summary')
   if (blank(item.categoryId)) missing.push('categoryId')
-  if (blank(item.cover?.src)) missing.push('cover.src')
-  if (blank(item.cover?.alt)) missing.push('cover.alt')
+  const noCover = imported && blank(item.cover?.src) && blank(item.cover?.alt)
+  if (!noCover) {
+    if (blank(item.cover?.src)) missing.push('cover.src')
+    if (blank(item.cover?.alt)) missing.push('cover.alt')
+  }
   if (item.type === 'video' && !/^https:\/\/\S+$/.test(item.source)) missing.push('source')
   if (item.type === 'article') {
-    if (blank(item.author)) missing.push('author')
+    if (!imported && blank(item.author)) missing.push('author')
+    if (imported && item.author !== undefined && blank(item.author)) missing.push('author')
     if (!item.body.some((paragraph) => !blank(paragraph))) missing.push('body')
+    for (const block of item.blocks ?? []) {
+      if (block.type === 'image') {
+        const image = block.image
+        if (blank(image.src) || blank(image.alt) || !(image.width > 0) || !(image.height > 0)) {
+          missing.push('blocks.image')
+        }
+      }
+    }
   }
   if (item.type === 'infographic') {
     if (blank(item.image?.src)) missing.push('image.src')

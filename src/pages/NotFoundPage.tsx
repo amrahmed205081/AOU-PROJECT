@@ -1,12 +1,9 @@
 import { Link } from 'react-router-dom'
 import { usePageMeta } from '../hooks/usePageMeta.ts'
+import { notFoundSeo } from '../seo/seo.ts'
 
 export function NotFoundPage() {
-  usePageMeta({
-    title: 'الصفحة غير موجودة',
-    description: 'تعذر العثور على هذه الصفحة في موقع اللغة هوية وانتماء.',
-    path: '/404',
-  })
+  usePageMeta(notFoundSeo())
 
   return (
     <div className="container page">

@@ -1,0 +1,384 @@
+{
+  "previewArticlesHash": "0701bd7ab6cc90e7989dd8e301266322f9c894566aee93733ff843770207bc43",
+  "videosHash": "390935424801c954ba1c8c29b5dc9e50d567103468a5b91fd48268339eeae92a",
+  "articles": [
+    {
+      "id": "A01",
+      "sourceDocument": "حكم وامثال/الأمثال الشعبية في العالم العربي.. اختلاف الكلمات وتشابه المعاني__.docx",
+      "title": "الأمثال الشعبية في العالم العربي.. اختلاف الكلمات وتشابه المعاني",
+      "categoryId": "proverbs",
+      "author": "رهف ضياء الدين",
+      "textHash": "68f335d7d2679c5f3967aea84bd68b0fe541020f211bb3ddcccdca95855a78a2",
+      "embeddedImages": 0
+    },
+    {
+      "id": "A02",
+      "sourceDocument": "حكم وامثال/الأمثال الشعبية في العلاقات العائلية.. كلمات نسمعها داخل كل بيت_.docx",
+      "title": "الأمثال الشعبية في العلاقات العائلية.. كلمات نسمعها داخل كل بيت",
+      "categoryId": "proverbs",
+      "author": "مى الوليد",
+      "textHash": "6c3e95fc294c2f3935dcbf70da20d8158f5ff6b1162dc8ae442474e057d354d6",
+      "embeddedImages": 1
+    },
+    {
+      "id": "A03",
+      "sourceDocument": "حكم وامثال/الأمثال الشعبية ودورها في حل الخلافات.docx",
+      "title": "الأمثال الشعبية ودورها في حل الخلافات",
+      "categoryId": "proverbs",
+      "author": "ملك الخطيب",
+      "textHash": "057e3f165433690591a9940c8b5cfc1c91c24b515051bac763ba0da283d26756",
+      "embeddedImages": 1
+    },
+    {
+      "id": "A04",
+      "sourceDocument": "حكم وامثال/الأمثال الشعبية.. كلمات نلجأ إليها في الأوقات الصعبة.docx",
+      "title": "الأمثال الشعبية.. كلمات نلجأ إليها في الأوقات الصعبة",
+      "categoryId": "proverbs",
+      "author": "لجين الجوهرى",
+      "textHash": "fa912ead6a15490bedae559954bfd0ad59a948fff79483a02cd9b10a75855beb",
+      "embeddedImages": 0
+    },
+    {
+      "id": "A05",
+      "sourceDocument": "حكم وامثال/الكرم في الأمثال الشعبية.. قيمة تتوارثها الأجيال_.docx",
+      "title": "الكرم في الأمثال الشعبية.. قيمة تتوارثها الأجيال",
+      "categoryId": "proverbs",
+      "author": "جنة الدالى",
+      "textHash": "fa3ed86c3e555dd9c82fe3e1914d6e56ecaa59502b1aca680321f1077c70da03",
+      "embeddedImages": 1
+    },
+    {
+      "id": "A06",
+      "sourceDocument": "حكم وامثال/المرأة في الأمثال الشعبية.. صورة تعكس المجتمع.docx",
+      "title": "المرأة في الأمثال الشعبية.. صورة تعكس المجتمع",
+      "categoryId": "proverbs",
+      "author": "ملك الخطيب",
+      "textHash": "53c2de2c814de0dfd80b2f31e887348c457e606c859e81965ac4378b24a7a595",
+      "embeddedImages": 0
+    },
+    {
+      "id": "A07",
+      "sourceDocument": "شخصيات/الأعشى.. __من شاعر رحّالة اتخذ من الشعر وسيلة للعيش_.docx",
+      "title": "الأعشى.. من شاعر رحّالة اتخذ من الشعر وسيلة للعيش، إلى واحد من أبرز أصوات الجاهلية.. حكاية شاعر تجاوزت شهرته حدود القبائل والبلاد.",
+      "categoryId": "figures",
+      "author": "سلمى ضياء",
+      "textHash": "46e18b2479d949315b1b9d101e5d63e8b11b049af0660b35686426404c982333",
+      "embeddedImages": 0
+    },
+    {
+      "id": "A08",
+      "sourceDocument": "شخصيات/الحارث بن حلزة.. قصيدة واحدة صنعت مجده في بلاط ملوك الحيرة_.docx",
+      "title": "الحارث بن حلزة.. قصيدة واحدة صنعت مجده في بلاط ملوك الحيرة",
+      "categoryId": "figures",
+      "author": "سلمي ضياء",
+      "textHash": "797d91005b57886eb2d78b2bb1d5d6899d2e83456112987af58f951c172905d6",
+      "embeddedImages": 0
+    },
+    {
+      "id": "A09",
+      "sourceDocument": "شخصيات/الخنساء.. شاعرة الرثاء التي خلد التاريخ اسمها بقصائد الحزن والوفاء_.docx",
+      "title": "الخنساء.. شاعرة الرثاء التي خلد التاريخ اسمها بقصائد الحزن والوفاء",
+      "categoryId": "figures",
+      "author": "بسملة احمد",
+      "textHash": "fb38b3ea7f990d9abf0d3b09e6182a54a64f353cb68f3dd69f4c380e89e28fbe",
+      "embeddedImages": 1
+    },
+    {
+      "id": "A10",
+      "sourceDocument": "شخصيات/امرؤ القيس.. الشاعر الذي حوّل مأساته إلى خلود شعري__.docx",
+      "title": "امرؤ القيس.. الشاعر الذي حوّل مأساته إلى خلود شعري",
+      "categoryId": "figures",
+      "author": "بسملة احمد",
+      "textHash": "61ab5528963b4473a888787b0632779321af149aa49726bf0034f8885d286848",
+      "embeddedImages": 0
+    },
+    {
+      "id": "A11",
+      "sourceDocument": "شخصيات/زهير بن أبي سلمى.. شاعر الحكمة الذي جعل من الشعر صوتًا للسلام_.docx",
+      "title": "زهير بن أبي سلمى.. شاعر الحكمة الذي جعل من الشعر صوتًا للسلام",
+      "categoryId": "figures",
+      "author": "سلمى ضياء",
+      "textHash": "ce35bd034cd6bd072859257af6b48a550a2fc9c8aad2c998c1e799012582ad16",
+      "embeddedImages": 1
+    },
+    {
+      "id": "A12",
+      "sourceDocument": "شخصيات/لبيد بن ربيعة.. شاعر المعلقة الذي شهد_عصرين_.docx",
+      "title": "لبيد بن ربيعة.. شاعر المعلقة الذي شهد عصرين",
+      "categoryId": "figures",
+      "author": "بسملة احمد",
+      "textHash": "b1de415f9bc2d90037ae828f3383a2af69b214b4a000b3e2dbf4108052e00a06",
+      "embeddedImages": 1
+    },
+    {
+      "id": "A13",
+      "sourceDocument": "ظواهر لغويه/أسباب تراجع اللغة العربية في العصر الحديث_.docx",
+      "title": "أسباب تراجع اللغة العربية في العصر الحديث",
+      "categoryId": "phenomena",
+      "author": "هنا احمد",
+      "textHash": "5e3417d5664dc8cbc790164bf5d07fe7b6c615ec861a25322c6ffb623be64b50",
+      "embeddedImages": 1
+    },
+    {
+      "id": "A14",
+      "sourceDocument": "ظواهر لغويه/الإبدال في اللغة العربية.docx",
+      "title": "الإبدال في اللغة العربية: مفهومه وأسبابة وأثره في تطور اللغة",
+      "categoryId": "phenomena",
+      "author": "رهف ضياء الدين",
+      "textHash": "5a0185c35f22b672ca9e209e238a5753394e82876c6438a6afe4e10da9d8c3e3",
+      "embeddedImages": 1
+    },
+    {
+      "id": "A15",
+      "sourceDocument": "ظواهر لغويه/الخلط اللغوي.. ظاهرة تتسلل إلى حديثنا اليومي وتهدد حضور لغتنا العربية_.docx",
+      "title": "الخلط اللغوي.. ظاهرة تتسلل إلى حديثنا اليومي وتهدد حضور لغتنا العربية",
+      "categoryId": "phenomena",
+      "author": "رهف ضياء الدين",
+      "textHash": "1815f77b2adc8be006f9c3ebcc20be213d01ca3b90670353d8cc75416fc424fa",
+      "embeddedImages": 1
+    },
+    {
+      "id": "A16",
+      "sourceDocument": "ظواهر لغويه/الفرانكو.. حين نكتب عربيًا بأحرفٍ مستعارة!.docx",
+      "title": "الفرانكو.. حين نكتب عربيًا بأحرفٍ مستعارة!",
+      "categoryId": "phenomena",
+      "author": "رهف ضياء الدين",
+      "textHash": "8e9a71e4fbd79e3c2dd6a762355d2d6f2b38f74859df7025bf1c1831524fbc06",
+      "embeddedImages": 0
+    },
+    {
+      "id": "A17",
+      "sourceDocument": "ظواهر لغويه/رحلة العين والروح عبر أبجديات الزمن_ كيف تطورت القراءة؟__.docx",
+      "title": "رحلة العين والروح عبر أبجديات الزمن: كيف تطورت القراءة؟",
+      "categoryId": "phenomena",
+      "author": "هنا احمد",
+      "textHash": "35356d53ca1c6ea5ee90db24a528f73d8ea82b4c7928dd73e684e990ab799819",
+      "embeddedImages": 1
+    },
+    {
+      "id": "A18",
+      "sourceDocument": "ظواهر لغويه/نصائح لزيادة الاهتمام باللغة العربية وتعزيز استخدامها في حياتنا اليومية_.docx",
+      "title": "نصائح لزيادة الاهتمام باللغة العربية وتعزيز استخدامها في حياتنا اليومية",
+      "categoryId": "phenomena",
+      "author": "هنا احمد",
+      "textHash": "9b7b310fe25119517742296478f23e1d26040cbb1760469a496fbbde9fd36199",
+      "embeddedImages": 0
+    },
+    {
+      "id": "A19",
+      "sourceDocument": "قل ولا تقل/«التاء المربوطة أم الهاء؟».. حرف صغير يكشف أخطاء كبيرة في كتاباتنا_.docx",
+      "title": "«التاء المربوطة أم الهاء؟».. حرف صغير يكشف أخطاء كبيرة في كتاباتنا",
+      "categoryId": "qul",
+      "author": "جنة الدالي",
+      "textHash": "9058bee0a5af21f01bafc27bff877ddab2dc277515831b9fc307d4f1a7cf0f51",
+      "embeddedImages": 1
+    },
+    {
+      "id": "A20",
+      "sourceDocument": "قل ولا تقل/أخطاء لغوية في الإعلام.. هل المذيع مسؤول عن سلامة اللغة؟__.docx",
+      "title": "أخطاء لغوية في الإعلام.. هل المذيع مسؤول عن سلامة اللغة؟",
+      "categoryId": "qul",
+      "author": "جنة الدالى",
+      "textHash": "c6e1124ae2ed8ea18e13fdc2a29a000517f8a4735436b08cc5001e17cd2c6edf",
+      "embeddedImages": 1
+    },
+    {
+      "id": "A21",
+      "sourceDocument": "قل ولا تقل/حين يصبح الخطأ اللغوي تريند.. هل اعتدنا الخطأ حتى أصبح صحيحاً؟__.docx",
+      "title": "حين يصبح الخطأ اللغوي تريند.. هل اعتدنا الخطأ حتى أصبح صحيحاً؟",
+      "categoryId": "qul",
+      "author": "جنه الدالى",
+      "textHash": "f18347e453f1876116678b4cd2d92d7762365e8d74e5c441b5a79621af4e1d58",
+      "embeddedImages": 1
+    },
+    {
+      "id": "A22",
+      "sourceDocument": "قل ولا تقل/في خضم التحولات الرقمية المتسارعة وانفتاح المجتمعات على بعضها البعض.docx",
+      "title": "هل بدأت لغتنا الأم تصبح غريبة على ألسنتنا؟",
+      "categoryId": "qul",
+      "author": "مى الوليد",
+      "textHash": "f1893c86ef61a6a7683d4215264e0f887a22792aa4ea071f3fdcc68e57f51873",
+      "embeddedImages": 0
+    },
+    {
+      "id": "A23",
+      "sourceDocument": "قل ولا تقل/كلمات عربية اختفت من حياتنا.. هل نعيد إحياءها؟.docx",
+      "title": "كلمات عربية اختفت من حياتنا.. هل نعيد إحياءها؟",
+      "categoryId": "qul",
+      "author": "مى الوليد",
+      "textHash": "6edc088346268d1b7b60fd56fde16964013f8453b60301fec8c0dc1cfd6f7e5e",
+      "embeddedImages": 1
+    },
+    {
+      "id": "A24",
+      "sourceDocument": "قل ولا تقل/كلمات نستخدمها بمعانٍ خاطئة دون أن ننتبه.. هل نقول ما لا نعني؟_.docx",
+      "title": "كلمات نستخدمها بمعانٍ خاطئة دون أن ننتبه.. هل نقول ما لا نعني؟",
+      "categoryId": "qul",
+      "author": "مى الوليد",
+      "textHash": "8b58947a52fe7e8a9ecccbf99fb66ba8015fa8827617ec1e7e8b97b7e0d6ebfe",
+      "embeddedImages": 0
+    },
+    {
+      "id": "A25",
+      "sourceDocument": "لسان الضاد/ألفية ابن مالك.docx",
+      "title": "ألفية ابن مالك",
+      "categoryId": "lisan",
+      "author": null,
+      "textHash": "5fe3b59048fe79f8cc79042421c7e6afdebe3c1a95892aca3df838f261dc3b10",
+      "embeddedImages": 0
+    },
+    {
+      "id": "A26",
+      "sourceDocument": "لسان الضاد/الشعر_الجاهلي.docx",
+      "title": "الشعر الجاهلي",
+      "categoryId": "lisan",
+      "author": null,
+      "textHash": "700a75814bb04b8cbb22ddb5194623ff54d4e4e4692a3f26a1a08d1ca56915fb",
+      "embeddedImages": 1
+    },
+    {
+      "id": "A27",
+      "sourceDocument": "لسان الضاد/المرأة.docx",
+      "title": "المرأة في تاريخ اللغة العربية",
+      "categoryId": "lisan",
+      "author": null,
+      "textHash": "38f52ab3374997fe9a4df614545e98b528555f39ab6ae716c73f621c2253ad66",
+      "embeddedImages": 0
+    },
+    {
+      "id": "A28",
+      "sourceDocument": "لسان الضاد/الموشحات.docx",
+      "title": "الموشحات",
+      "categoryId": "lisan",
+      "author": null,
+      "textHash": "1a41b6d3a0e307fffa6bd81fb4f1c1ccd51ccc4805e314287d191b09fb8ed507",
+      "embeddedImages": 0
+    },
+    {
+      "id": "A29",
+      "sourceDocument": "لسان الضاد/فن الرسائل.docx",
+      "title": "الرسائل",
+      "categoryId": "lisan",
+      "author": null,
+      "textHash": "2372b928a9a85b9cc509634c136be6bb88802b7d1b89d6dd07d2cdd51fc77098",
+      "embeddedImages": 1
+    },
+    {
+      "id": "A30",
+      "sourceDocument": "لسان الضاد/همس الحروف.docx",
+      "title": "حين تتكلم الحروف",
+      "categoryId": "lisan",
+      "author": null,
+      "textHash": "1f806122310d029bdd9e981f1354d2a4e613c049595b4733221ae1ce9962e0b6",
+      "embeddedImages": 0
+    },
+    {
+      "id": "A31",
+      "sourceDocument": "لهجات/الشيء الواحد بأسماء مختلفة.. كيف تختلف المفردات بين اللهجات العربية؟_.docx",
+      "title": "الشيء الواحد بأسماء مختلفة.. كيف تختلف المفردات بين اللهجات العربية؟",
+      "categoryId": "dialects",
+      "author": "ملك الخطيب",
+      "textHash": "870c22d1f630bd51a77f1d274b1a2de892214ab610a47f167f875e509850d9b2",
+      "embeddedImages": 1
+    },
+    {
+      "id": "A32",
+      "sourceDocument": "لهجات/اللهجات العربية في السينما والدراما.. كيف أثرت الشاشة في طريقة حديثنا؟_.docx",
+      "title": "اللهجات العربية في السينما والدراما.. كيف أثرت الشاشة في طريقة حديثنا؟",
+      "categoryId": "dialects",
+      "author": "لجين الجوهرى",
+      "textHash": "4a1de4834a9e0aa95ef94f7a2506c321a016f60f08f87057777bde10d8b488cb",
+      "embeddedImages": 0
+    },
+    {
+      "id": "A33",
+      "sourceDocument": "لهجات/اللهجات العربية والهوية الثقافية.. كيف تحمل اللغة ذاكرة الشعوب؟_.docx",
+      "title": "اللهجات العربية والهوية الثقافية.. كيف تحمل اللغة ذاكرة الشعوب؟",
+      "categoryId": "dialects",
+      "author": "لجين الجوهرى",
+      "textHash": "96b9e155cd00bf35596a3dd540194d83c6676f31652e8783731e7bed068612b9",
+      "embeddedImages": 1
+    },
+    {
+      "id": "A34",
+      "sourceDocument": "لهجات/اللهجات العربية.. تنوّع لغوي يعكس وحدة الهوية__.docx",
+      "title": "اللهجات العربية.. تنوّع لغوي يعكس وحدة الهوية",
+      "categoryId": "dialects",
+      "author": "ملك الخطيب",
+      "textHash": "b6d9e8eb24c0e3a55ab8ee2f53a703bc9e2cb6bea9ec8cafbfe49b19f64504e6",
+      "embeddedImages": 1
+    },
+    {
+      "id": "A35",
+      "sourceDocument": "لهجات/اللهجات المحلية.. اختلافات بين المدينة والريف__.docx",
+      "title": "اللهجات المحلية.. اختلافات بين المدينة والريف",
+      "categoryId": "dialects",
+      "author": "لجين الجوهرى",
+      "textHash": "b7142867f92d3e7816438698af75b3d23c5610933d52cbb384df7f1d44ad21cf",
+      "embeddedImages": 0
+    },
+    {
+      "id": "A36",
+      "sourceDocument": "لهجات/كلمات من لهجاتنا.. معانٍ لا تستطيع الكلمات الأخرى أن تحل محلها_.docx",
+      "title": "كلمات من لهجاتنا.. معانٍ لا تستطيع الكلمات الأخرى أن تحل محلها",
+      "categoryId": "dialects",
+      "author": "ملك الخطيب",
+      "textHash": "77534b7e1a433a4f8dcf986c073f7f28acd9a144cb0cbf967c016f9dfb8fab0a",
+      "embeddedImages": 1
+    },
+    {
+      "id": "A37",
+      "sourceDocument": "منوعات/العربية في الميمز.docx",
+      "title": "العربية في المِيمز والسوشيال ميديا",
+      "categoryId": "misc",
+      "author": "سماء عبدالحكيم",
+      "textHash": "1fde066ed2e70dd89b66a935ef69b4f882365c5d7859cae01e0ff6cbb3a4ac72",
+      "embeddedImages": 3
+    },
+    {
+      "id": "A38",
+      "sourceDocument": "منوعات/كلمات عربية نستخدمها كل يوم.. لكن هل نعرف أصلها ومعانيها؟__.docx",
+      "title": "كلمات عربية نستخدمها كل يوم.. لكن هل نعرف أصلها ومعانيها؟",
+      "categoryId": "misc",
+      "author": "سماء عبدالحكيم",
+      "textHash": "1b9d478cb745ef162e314a9e4f36eae95e9a9a3acd6b7560fc1f76ec84b4ee45",
+      "embeddedImages": 1
+    },
+    {
+      "id": "A39",
+      "sourceDocument": "منوعات/لغتنا من زاوية ثانية_ حكايات وطرائف تختبئ وراء الكلمات اليومية_.docx",
+      "title": "لغتنا من زاوية ثانية: حكايات وطرائف تختبئ وراء الكلمات اليومية",
+      "categoryId": "misc",
+      "author": "سلمي ضياء",
+      "textHash": "cd7ee643b2f3db7cf7a213283a0fb514a40c5cd72f2df2f40654d8c4a66281f4",
+      "embeddedImages": 1
+    },
+    {
+      "id": "A40",
+      "sourceDocument": "منوعات/ما أروع أن يكون لك لسانٌ يتسع للغيب والشعور والدهشة معاً.docx",
+      "title": "ما أروع أن يكون لك لسانٌ يتسع للغيب والشعور والدهشة معاً!",
+      "categoryId": "misc",
+      "author": "ملك اشرف",
+      "textHash": "42d96adfd7fda39a7bd10bb00d2c54b22a90e8931d6a388b04276102b6e49713",
+      "embeddedImages": 1
+    },
+    {
+      "id": "A41",
+      "sourceDocument": "منوعات/من العربية إلى العالم.. كيف تركت الحضارة العربية بصمتها في لغات الشعوب؟_.docx",
+      "title": "من العربية إلى العالم.. كيف تركت الحضارة العربية بصمتها في لغات الشعوب؟",
+      "categoryId": "misc",
+      "author": "بسملة احمد",
+      "textHash": "8feb5b7f80dcaea92f9ec9750eea188ccd4b80ec8362a51ffae189a3aea441d4",
+      "embeddedImages": 0
+    },
+    {
+      "id": "A42",
+      "sourceDocument": "منوعات/من القلم إلى الكيبورد.. كيف غيّرت التكنولوجيا علاقتنا باللغة العربية؟_.docx",
+      "title": "من القلم إلى الكيبورد.. كيف غيّرت التكنولوجيا علاقتنا باللغة العربية؟",
+      "categoryId": "misc",
+      "author": "هنا احمد",
+      "textHash": "c5e6cfe08699fa534cc3ac230d5e372b2cf094a14d409a535a42ff4902bfca4a",
+      "embeddedImages": 0
+    }
+  ]
+}

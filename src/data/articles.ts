@@ -1,4 +1,5 @@
 import type { Article } from '../types/content.ts'
+import { importedArticles } from './importedArticles.ts'
 
 const author = 'فريق المعاينة'
 
@@ -13,7 +14,7 @@ function entry(article: Omit<Article, 'author' | 'videoId' | 'isFeatured' | 'isP
   }
 }
 
-export const articles: Article[] = [
+const previewArticles: Article[] = [
   entry({
     id: 'a01',
     slug: 'arabic-history-civilization',
@@ -416,3 +417,5 @@ export const articles: Article[] = [
     ],
   }),
 ]
+
+export const articles: Article[] = [...previewArticles, ...importedArticles]

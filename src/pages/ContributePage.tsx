@@ -1,12 +1,9 @@
 import { DemoForm } from '../components/common/DemoForm.tsx'
 import { usePageMeta } from '../hooks/usePageMeta.ts'
+import { staticSeo } from '../seo/seo.ts'
 
 export function ContributePage() {
-  usePageMeta({
-    title: 'شارك معنا',
-    description: 'كيف يمكن المشاركة بملاحظة أو فكرة لمشروع اللغة هوية وانتماء.',
-    path: '/contribute',
-  })
+  usePageMeta(staticSeo('contribute'))
 
   return (
     <div className="container page">
