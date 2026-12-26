@@ -51,11 +51,20 @@ test('real catalog validates with no errors', () => {
   assert.deepEqual(errors, [])
 })
 
-test('all 22 videos keep their R2 sources', () => {
-  assert.equal(videos.length, 22)
+test('all 27 videos keep their R2 sources', () => {
+  assert.equal(videos.length, 27)
   const sources = videos.map((item) => item.source)
   assert.ok(sources.every((url) => url?.startsWith('https://media.lesaneldad.com/') && url.endsWith('.mp4')))
-  assert.equal(new Set(sources).size, 22)
+  assert.equal(new Set(sources).size, 27)
+})
+
+test('مكتبة مصر العامة points to its corrected media file', () => {
+  const item = videos.find((video) => video.id === 'vid-lisan-fdf125a7c3')
+  assert.equal(
+    item?.source,
+    `https://media.lesaneldad.com/${encodeURIComponent('لسان الضاد')}/${encodeURIComponent('مكتبة مصر العامة-v2.mp4')}`,
+  )
+  assert.equal(item?.duration, '01:20')
 })
 
 test('the five approved titles are applied and the two duplicates stay drafts', () => {
@@ -68,14 +77,25 @@ test('the five approved titles are applied and the two duplicates stay drafts', 
   for (const id of ['vid-lisan-e2779fbd7b', 'vid-phenomena-765a35cb32']) {
     assert.equal(titleOf(id)?.status, 'draft', id)
   }
+  for (const id of ['vid-figures-39d59dd4e5', 'vid-figures-0a4a1331a3', 'vid-figures-07e6cd9e95']) {
+    assert.equal(titleOf(id)?.status, 'draft', id)
+  }
   assert.equal(getPublished('article').length, 0)
   assert.equal(getPublished('infographic').length, 0)
 })
 
-test('approved drafts are hidden; 20 videos and 0 articles are public', () => {
-  const hidden = ['vid-phenomena-765a35cb32', 'vid-lisan-e2779fbd7b']
+test('approved drafts are hidden; 22 videos and 0 articles are public', () => {
+  const hidden = [
+    'vid-phenomena-765a35cb32',
+    'vid-lisan-e2779fbd7b',
+    'vid-figures-39d59dd4e5',
+    'vid-figures-0a4a1331a3',
+    'vid-figures-07e6cd9e95',
+  ]
   const publicIds = getPublished('video').map((item) => item.id)
-  assert.equal(publicIds.length, 20)
+  assert.equal(publicIds.length, 22)
+  assert.ok(publicIds.includes('vid-phenomena-684e94a26c'))
+  assert.ok(publicIds.includes('vid-misc-2444468c26'))
   assert.ok(publicIds.includes('vid-lisan-fdf125a7c3'))
   for (const id of hidden) assert.ok(!publicIds.includes(id), id)
   assert.ok(publicIds.includes('vid-misc-f4dedb01df'))
@@ -142,14 +162,14 @@ test('homepage data: featured videos only, no drafts, no unreachable items', () 
   )
   assert.ok(featured.every((item) => item.type === 'video' && item.status === 'published'))
   const latest = getReachable().filter((item) => !item.featured)
-  assert.equal(latest.length, 16)
+  assert.equal(latest.length, 18)
   assert.ok(latest.every((item) => item.status === 'published'))
   assert.deepEqual(getReachable('article'), [])
   assert.deepEqual(getReachable('infographic'), [])
 })
 
 test('each category lists exactly its published videos, once', () => {
-  const expected: Record<string, number> = { lisan: 4, qul: 5, dialects: 2, figures: 0, phenomena: 1, proverbs: 4, misc: 4 }
+  const expected: Record<string, number> = { lisan: 4, qul: 5, dialects: 2, figures: 0, phenomena: 2, proverbs: 4, misc: 5 }
   let total = 0
   for (const category of getVisibleCategories()) {
     const ids = getCategoryItems(category.id).filter(isReachable).map((item) => item.id)
@@ -157,7 +177,7 @@ test('each category lists exactly its published videos, once', () => {
     assert.equal(new Set(ids).size, ids.length, `${category.id} has duplicates`)
     total += ids.length
   }
-  assert.equal(total, 20)
+  assert.equal(total, 22)
   for (const video of getPublished('video')) {
     assert.equal(resolvePath(`/category/${categories.find((c) => c.id === video.categoryId)?.slug}`, contentSource).ok, true)
   }
@@ -175,7 +195,7 @@ test('navigation includes شخصيات even though the category is empty', () =>
 
 test('search covers only reachable published content', () => {
   const all = searchContent('')
-  assert.equal(all.length, 20)
+  assert.equal(all.length, 22)
   assert.ok(all.every((item) => item.status === 'published' && isReachable(item)))
   for (const article of articles) assert.deepEqual(searchContent(article.title), [], article.slug)
   assert.deepEqual(searchContent('مكتبة مصر العامة').map((item) => item.id), ['vid-lisan-fdf125a7c3'])
